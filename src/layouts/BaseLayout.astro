@@ -18,7 +18,7 @@ const canonicalUrl = locale === 'el' ? 'https://selaps.app/el/' : 'https://selap
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description} />
-    <meta name="theme-color" content="#1B1C1E" />
+    <meta name="theme-color" content="#0B0C0D" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
@@ -30,12 +30,12 @@ const canonicalUrl = locale === 'el' ? 'https://selaps.app/el/' : 'https://selap
     <meta property="og:title" content={t.meta.title} />
     <meta property="og:description" content={t.meta.description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content="https://selaps.app/images/demo-poster.jpg" />
+    <meta property="og:image" content="https://selaps.app/images/hero-cinematic.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={t.meta.title} />
     <meta name="twitter:description" content={t.meta.description} />
 
-    <!-- Google Fonts: Inter Tight (Latin + Greek) + authentic phone timer overlay fonts -->
+    <!-- Google Fonts: Inter Tight (Latin + Greek) + phone timer overlay fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -43,7 +43,7 @@ const canonicalUrl = locale === 'el' ? 'https://selaps.app/el/' : 'https://selap
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-screen bg-[#1B1C1E] text-[#F3F2EF] antialiased">
+  <body class="min-h-screen bg-[#0B0C0D] text-[#F3F2EF] antialiased">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-[#F3F2EF] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#141517]"
@@ -57,15 +57,62 @@ const canonicalUrl = locale === 'el' ? 'https://selaps.app/el/' : 'https://selap
     <slot />
 
     <script is:inline>
-      document.addEventListener('click', (event) => {
-        const target = event.target;
-        if (!(target instanceof Element)) return;
-        const trigger = target.closest('[data-open-notify]');
-        if (trigger) {
-          event.preventDefault();
-          window.dispatchEvent(new CustomEvent('selaps:open-notify'));
+      (() => {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 1. Open LaunchNotify modal from any static CTA trigger
+        document.addEventListener('click', (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          const trigger = target.closest('[data-open-notify]');
+          if (trigger) {
+            event.preventDefault();
+            window.dispatchEvent(new CustomEvent('selaps:open-notify'));
+          }
+        });
+
+        // 2. Scroll-linked reveals via IntersectionObserver
+        const revealEls = document.querySelectorAll('[data-reveal]');
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+          revealEls.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+        } else {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.setAttribute('data-reveal', 'visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+          );
+          revealEls.forEach((el) => observer.observe(el));
         }
-      });
+
+        // 3. Floating navbar scroll backdrop + subtle hero background parallax
+        const nav = document.querySelector('[data-floating-nav]');
+        const heroBg = document.querySelector('[data-hero-parallax]');
+        let ticking = false;
+
+        const onScroll = () => {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(() => {
+            const y = window.scrollY;
+            if (nav) {
+              nav.classList.toggle('is-scrolled', y > 24);
+            }
+            if (heroBg && !reducedMotion && y < window.innerHeight * 1.4) {
+              heroBg.style.transform = `translate3d(0, ${Math.round(y * 0.22)}px, 0) scale(1.06)`;
+            }
+            ticking = false;
+          });
+        };
+
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      })();
     </script>
   </body>
 </html>

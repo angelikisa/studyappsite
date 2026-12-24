@@ -12,30 +12,37 @@ const { locale, t } = Astro.props;
 const homePath = getLocalePath(locale);
 ---
 
-<header class="sticky top-0 z-40 border-b border-[#303135] bg-[#1B1C1E]/90 backdrop-blur-md">
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
+<header data-floating-nav class="fixed top-0 inset-x-0 z-40 nav-floating">
+  <div class="mx-auto flex h-16 sm:h-20 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
     <SelapsLogo href={homePath} />
 
-    <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-sm font-medium text-[#B4B4B8]">
-      <a href="#features" class="hover:text-[#F3F2EF] transition-colors">
-        {t.nav.features}
+    <nav
+      aria-label={t.nav.ariaPrimary}
+      class="hidden md:flex items-center gap-8 text-sm font-medium text-[#F3F2EF]/72"
+    >
+      <a href="#lock-in" class="hover:text-[#F3F2EF] transition-colors">
+        {t.nav.lockIn}
+      </a>
+      <a href="#ritual" class="hover:text-[#F3F2EF] transition-colors">
+        {t.nav.ritual}
+      </a>
+      <a href="#stats" class="hover:text-[#F3F2EF] transition-colors">
+        {t.nav.stats}
       </a>
       <a href="#study-night" class="hover:text-[#F3F2EF] transition-colors">
         {t.nav.studyNight}
       </a>
-      <a href="#communities" class="hover:text-[#F3F2EF] transition-colors">
-        {t.nav.communities}
-      </a>
     </nav>
 
     <div class="flex items-center gap-2.5 sm:gap-3">
-      <LanguageSwitcher client:load locale={locale} />
+      <LanguageSwitcher client:load locale={locale} ariaLabel={t.nav.ariaLanguage} />
       <button
         type="button"
         data-open-notify
-        class="selaps-pill-btn rounded-full px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer"
+        class="selaps-pill-btn inline-flex items-center gap-1 rounded-full px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer"
       >
-        {t.nav.getApp}
+        <span>{t.nav.getApp}</span>
+        <span aria-hidden="true" class="text-[11px] leading-none">↗</span>
       </button>
     </div>
   </div>

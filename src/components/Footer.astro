@@ -12,53 +12,30 @@ const { locale, t } = Astro.props;
 const homePath = getLocalePath(locale);
 ---
 
-<footer class="border-t border-[#303135] py-12 sm:py-14 bg-[#1B1C1E]">
-  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
-      <div class="md:col-span-5 flex flex-col gap-3">
+<footer class="border-t border-white/[0.06] bg-[#0B0C0D] py-10 sm:py-12">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 flex flex-col gap-8">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
         <SelapsLogo href={homePath} size="sm" />
-        <p class="text-sm leading-relaxed text-[#85868D] max-w-sm">
-          {t.footer.tagline}
-        </p>
+        <p class="text-xs sm:text-sm text-[#85868D]">{t.footer.tagline}</p>
       </div>
 
-      <div class="md:col-span-3 flex flex-col gap-2.5 text-sm">
-        <p class="text-xs font-semibold uppercase tracking-wider text-[#85868D]">
-          {t.footer.linksHeading}
-        </p>
-        <a href="#features" class="text-[#B4B4B8] hover:text-[#F3F2EF] transition-colors w-fit">
-          {t.nav.features}
-        </a>
-        <a href="#study-night" class="text-[#B4B4B8] hover:text-[#F3F2EF] transition-colors w-fit">
-          {t.nav.studyNight}
-        </a>
-        <a href="#communities" class="text-[#B4B4B8] hover:text-[#F3F2EF] transition-colors w-fit">
-          {t.nav.communities}
-        </a>
-      </div>
-
-      <div class="md:col-span-2 flex flex-col gap-2.5 text-sm">
-        <p class="text-xs font-semibold uppercase tracking-wider text-[#85868D]">
-          {t.footer.socialHeading}
-        </p>
-        <a href="#launch-notify" class="text-[#B4B4B8] hover:text-[#F3F2EF] transition-colors w-fit">
-          Instagram
-        </a>
-        <a href="#launch-notify" class="text-[#B4B4B8] hover:text-[#F3F2EF] transition-colors w-fit">
-          TikTok
-        </a>
-        <a href="mailto:hello@selaps.app" class="text-[#B4B4B8] hover:text-[#F3F2EF] transition-colors w-fit">
+      <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm text-[#B4B4B8]">
+        <a href="#lock-in" class="hover:text-[#F3F2EF] transition-colors">{t.nav.lockIn}</a>
+        <a href="#ritual" class="hover:text-[#F3F2EF] transition-colors">{t.nav.ritual}</a>
+        <a href="#stats" class="hover:text-[#F3F2EF] transition-colors">{t.nav.stats}</a>
+        <a href="mailto:hello@selaps.app" class="hover:text-[#F3F2EF] transition-colors">
           hello@selaps.app
         </a>
-      </div>
-
-      <div class="md:col-span-2 flex flex-col md:items-end gap-3">
-        <LanguageSwitcher client:idle locale={locale} ariaLabel="Footer language switcher" />
+        <LanguageSwitcher client:idle locale={locale} ariaLabel={t.nav.ariaLanguage} />
       </div>
     </div>
 
-    <div class="mt-10 pt-6 border-t border-[#303135] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#85868D]">
-      <p>{t.footer.privacyNote}</p>
+    <div class="pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#85868D]">
+      <div class="flex items-center gap-4">
+        <a href="#launch-notify" class="hover:text-[#F3F2EF] transition-colors">Instagram</a>
+        <a href="#launch-notify" class="hover:text-[#F3F2EF] transition-colors">TikTok</a>
+      </div>
       <p class="tabular-nums">{t.footer.copyright}</p>
     </div>
   </div>

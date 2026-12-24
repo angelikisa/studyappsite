@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  /* Selaps Surfaces */
+  /* Selaps Flagship Dark Canvas & Surfaces */
+  --color-obsidian: #0B0C0D;
+  --color-deep: #0E0F11;
   --color-canvas: #1B1C1E;
-  --color-card: #27282B;
+  --color-card: #161719;
+  --color-card-raised: #27282B;
   --color-sheet: #2A2B2E;
   --color-chip: #303135;
   --color-pill: #3A3B3F;
@@ -35,7 +38,7 @@
 
 @layer base {
   html {
-    background-color: #1B1C1E;
+    background-color: #0B0C0D;
     color: #F3F2EF;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -45,7 +48,7 @@
   }
 
   body {
-    background-color: #1B1C1E;
+    background-color: #0B0C0D;
     color: #F3F2EF;
     overflow-x: clip;
     position: relative;
@@ -62,7 +65,6 @@
   }
 }
 
-/* Tabular numbers utility for clocks, streaks, heatmaps, and stats */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -79,45 +81,108 @@
   background-size: 200px 200px;
 }
 
-/* Tactile Selaps surfaces & hairline strokes */
-.selaps-card {
-  background-color: #27282B;
-  border: 1px solid #303135;
-}
-
-.selaps-sheet {
-  background-color: #2A2B2E;
-  border: 1px solid #3A3B3F;
+/* Flagship Opal-inspired dark tactile glass/charcoal surfaces */
+.opal-card {
+  background: linear-gradient(180deg, rgba(39, 40, 43, 0.72) 0%, rgba(22, 23, 25, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .selaps-pill-btn {
   background-color: #F3F2EF;
   color: #141517;
-  transition: transform 150ms ease, background-color 150ms ease, opacity 150ms ease;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    box-shadow 220ms ease,
+    opacity 150ms ease;
 }
 
 .selaps-pill-btn:hover {
   background-color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(243, 242, 239, 0.14);
 }
 
 .selaps-pill-btn:active {
-  transform: scale(0.985);
+  transform: scale(0.95);
 }
 
 .selaps-secondary-btn {
-  background-color: #27282B;
+  background-color: rgba(39, 40, 43, 0.75);
   color: #F3F2EF;
-  border: 1px solid #3A3B3F;
-  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease;
 }
 
 .selaps-secondary-btn:hover {
-  background-color: #303135;
-  border-color: #45464B;
+  background-color: rgba(58, 59, 63, 0.85);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
 }
 
 .selaps-secondary-btn:active {
-  transform: scale(0.985);
+  transform: scale(0.95);
+}
+
+.tactile-pill {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.tactile-pill:hover {
+  transform: translateY(-1px);
+}
+
+.tactile-pill:active {
+  transform: scale(0.95);
+}
+
+/* Scroll-linked reveals for static Astro sections */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px) scale(0.96);
+  transition:
+    opacity 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+[data-reveal-delay="1"] {
+  transition-delay: 90ms;
+}
+[data-reveal-delay="2"] {
+  transition-delay: 180ms;
+}
+[data-reveal-delay="3"] {
+  transition-delay: 270ms;
+}
+
+/* Floating navbar scroll state */
+.nav-floating {
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 260ms ease, border-color 260ms ease, backdrop-filter 260ms ease;
+}
+
+.nav-floating.is-scrolled {
+  background-color: rgba(11, 12, 13, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
 }
 
 /* Subtle recording indicator pulse strictly for active live filming dots */
@@ -136,7 +201,23 @@
   animation: rec-breathe 2.2s ease-in-out infinite;
 }
 
-/* Custom range input styling inside phone customizer */
+/* Subtle hero scroll indicator */
+@keyframes float-cue {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-cue {
+  animation: float-cue 2.4s ease-in-out infinite;
+}
+
+/* Custom range input inside phone customizer */
 input[type="range"].selaps-range {
   -webkit-appearance: none;
   appearance: none;
@@ -153,7 +234,7 @@ input[type="range"].selaps-range::-webkit-slider-thumb {
   border-radius: 999px;
   background: #F3F2EF;
   cursor: pointer;
-  border: 2px solid #1B1C1E;
+  border: 2px solid #141517;
 }
 
 input[type="range"].selaps-range::-moz-range-thumb {
@@ -162,5 +243,26 @@ input[type="range"].selaps-range::-moz-range-thumb {
   border-radius: 999px;
   background: #F3F2EF;
   cursor: pointer;
-  border: 2px solid #1B1C1E;
+  border: 2px solid #141517;
+}
+
+/* Strict reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-rec-dot,
+  .animate-scroll-cue {
+    animation: none !important;
+  }
+  .selaps-pill-btn:hover,
+  .selaps-secondary-btn:hover,
+  .tactile-pill:hover {
+    transform: none !important;
+  }
 }

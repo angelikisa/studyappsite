@@ -1,0 +1,130 @@
+---
+import SpotlightPhoneLive from './islands/SpotlightPhoneLive';
+import SpotlightPhoneStyle from './islands/SpotlightPhoneStyle';
+import StatsDashboardCard from './islands/StatsDashboardCard';
+import type { Dictionary, Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  t: Dictionary;
+}
+
+const { locale, t } = Astro.props;
+const { lockIn, ritual, stats } = t.spotlights;
+---
+
+<!-- SPOTLIGHT 1: It's time to lock in (Phone Left · Editorial Copy Right) -->
+<section
+  id="lock-in"
+  class="relative bg-[#0B0C0D] py-28 sm:py-36 lg:py-44 border-t border-white/[0.06] scroll-mt-16"
+>
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-14 lg:gap-16">
+      <div class="lg:col-span-6 flex justify-center">
+        <SpotlightPhoneLive client:visible copy={lockIn.phone} />
+      </div>
+
+      <div class="lg:col-span-6 flex flex-col items-start">
+        <p data-reveal class="text-xs font-semibold uppercase tracking-[0.16em] text-[#85868D] tabular-nums">
+          {lockIn.eyebrow}
+        </p>
+        <h2
+          data-reveal
+          data-reveal-delay="1"
+          class="mt-4 text-4xl sm:text-5xl lg:text-[3.75rem] font-bold leading-[1.02] tracking-[-0.035em] text-[#F3F2EF]"
+        >
+          {lockIn.heading}
+        </h2>
+        <p
+          data-reveal
+          data-reveal-delay="2"
+          class="mt-6 text-base sm:text-lg leading-relaxed text-[#B4B4B8] max-w-lg"
+        >
+          {lockIn.body}
+        </p>
+        <ul data-reveal data-reveal-delay="3" class="mt-8 flex flex-col gap-3.5 text-sm sm:text-base text-[#F3F2EF]/90">
+          {lockIn.highlights.map((item) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-2 h-1.5 w-1.5 rounded-full bg-[#FF3B1F] shrink-0" aria-hidden="true"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPOTLIGHT 2: The post-session ritual (Editorial Copy Left · Phone Right) -->
+<section
+  id="ritual"
+  class="relative bg-[#0E0F11] py-28 sm:py-36 lg:py-44 border-t border-white/[0.06] scroll-mt-16"
+>
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-14 lg:gap-16">
+      <div class="lg:col-span-6 lg:order-1 order-2 flex flex-col items-start">
+        <p data-reveal class="text-xs font-semibold uppercase tracking-[0.16em] text-[#85868D] tabular-nums">
+          {ritual.eyebrow}
+        </p>
+        <h2
+          data-reveal
+          data-reveal-delay="1"
+          class="mt-4 text-4xl sm:text-5xl lg:text-[3.75rem] font-bold leading-[1.02] tracking-[-0.035em] text-[#F3F2EF]"
+        >
+          {ritual.heading}
+        </h2>
+        <p
+          data-reveal
+          data-reveal-delay="2"
+          class="mt-6 text-base sm:text-lg leading-relaxed text-[#B4B4B8] max-w-lg"
+        >
+          {ritual.body}
+        </p>
+        <ul data-reveal data-reveal-delay="3" class="mt-8 flex flex-col gap-3.5 text-sm sm:text-base text-[#F3F2EF]/90">
+          {ritual.highlights.map((item) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-2 h-1.5 w-1.5 rounded-full bg-[#F3F2EF]/70 shrink-0" aria-hidden="true"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="lg:col-span-6 lg:order-2 order-1 flex justify-center">
+        <SpotlightPhoneStyle client:visible locale={locale} copy={ritual.phone} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPOTLIGHT 3: Every hour, counted (Opal Flagship Stats & Dot-Matrix Heatmap) -->
+<section
+  id="stats"
+  class="relative bg-[#0B0C0D] py-28 sm:py-36 lg:py-44 border-t border-white/[0.06] scroll-mt-16"
+>
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="max-w-2xl">
+      <p data-reveal class="text-xs font-semibold uppercase tracking-[0.16em] text-[#85868D] tabular-nums">
+        {stats.eyebrow}
+      </p>
+      <h2
+        data-reveal
+        data-reveal-delay="1"
+        class="mt-4 text-4xl sm:text-5xl lg:text-[3.75rem] font-bold leading-[1.02] tracking-[-0.035em] text-[#F3F2EF]"
+      >
+        {stats.heading}
+      </h2>
+      <p
+        data-reveal
+        data-reveal-delay="2"
+        class="mt-5 text-base sm:text-lg leading-relaxed text-[#B4B4B8]"
+      >
+        {stats.body}
+      </p>
+    </div>
+
+    <div class="mt-12 sm:mt-16">
+      <StatsDashboardCard client:visible locale={locale} copy={stats.card} />
+    </div>
+  </div>
+</section>

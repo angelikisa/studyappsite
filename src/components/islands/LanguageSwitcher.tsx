@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { motion } from 'framer-motion';
 
 export interface LanguageSwitcherProps {
   locale: 'en' | 'el';
@@ -20,7 +21,7 @@ export default function LanguageSwitcher({
         window.localStorage.setItem(STORAGE_KEY, locale);
       }
     } catch {
-      // Ignore storage access errors in restricted browsing contexts
+      // Ignore storage errors
     }
   }, [locale]);
 
@@ -28,7 +29,7 @@ export default function LanguageSwitcher({
     try {
       window.localStorage.setItem(STORAGE_KEY, target);
     } catch {
-      // Ignore storage access errors
+      // Ignore storage errors
     }
 
     if (target === locale) return;
@@ -44,32 +45,28 @@ export default function LanguageSwitcher({
     <div
       role="group"
       aria-label={ariaLabel}
-      className="inline-flex items-center rounded-full bg-[#303135] p-0.5 border border-[#3A3B3F]"
+      className="inline-flex items-center rounded-full bg-white/[0.06] backdrop-blur-md p-0.5 border border-white/[0.11]"
     >
-      <button
-        type="button"
-        onClick={() => switchLocale('en')}
-        aria-pressed={locale === 'en'}
-        className={`${btnPadding} rounded-full font-semibold tracking-wide transition-colors cursor-pointer ${
-          locale === 'en'
-            ? 'bg-[#45464B] text-[#F3F2EF]'
-            : 'text-[#85868D] hover:text-[#F3F2EF]'
-        }`}
-      >
-        EN
-      </button>
-      <button
-        type="button"
-        onClick={() => switchLocale('el')}
-        aria-pressed={locale === 'el'}
-        className={`${btnPadding} rounded-full font-semibold tracking-wide transition-colors cursor-pointer ${
-          locale === 'el'
-            ? 'bg-[#45464B] text-[#F3F2EF]'
-            : 'text-[#85868D] hover:text-[#F3F2EF]'
-        }`}
-      >
-        EL
-      </button>
+      {(['en', 'el'] as const).map((code) => {
+        const active = locale === code;
+        return (
+          <motion.button
+            key={code}
+            type="button"
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.94 }}
+            onClick={() => switchLocale(code)}
+            aria-pressed={active}
+            className={`${btnPadding} rounded-full font-semibold uppercase tracking-wide transition-colors cursor-pointer ${
+              active
+                ? 'bg-[#F3F2EF] text-[#141517]'
+                : 'text-[#B4B4B8] hover:text-[#F3F2EF]'
+            }`}
+          >
+            {code.toUpperCase()}
+          </motion.button>
+        );
+      })}
     </div>
   );
 }
