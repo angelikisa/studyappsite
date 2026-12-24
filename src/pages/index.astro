@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import StudySessionFlow from '../components/StudySessionFlow.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Footer from '../components/Footer.astro';
+import { getDictionary } from '../i18n';
+
+const locale = 'en' as const;
+const t = getDictionary(locale);
+---
+
+<BaseLayout locale={locale} t={t}>
+  <Navbar locale={locale} t={t} />
+  <main id="main-content">
+    <Hero locale={locale} t={t} />
+    <Features locale={locale} t={t} />
+    <StudySessionFlow t={t} />
+    <FinalCta t={t} />
+  </main>
+  <Footer locale={locale} t={t} />
+</BaseLayout>

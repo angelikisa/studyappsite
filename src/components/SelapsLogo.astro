@@ -1,0 +1,36 @@
+---
+interface Props {
+  href?: string;
+  size?: 'sm' | 'md';
+}
+
+const { href = '/', size = 'md' } = Astro.props;
+const iconBox = size === 'sm' ? 'h-7 w-7 rounded-lg' : 'h-8 w-8 rounded-xl';
+const svgSize = size === 'sm' ? 'h-4 w-4' : 'h-5 w-5';
+const wordmarkSize = size === 'sm' ? 'text-base' : 'text-lg';
+---
+
+<a
+  href={href}
+  class="inline-flex items-center gap-2.5 group focus-visible:rounded-lg"
+  aria-label="Selaps"
+>
+  <span
+    class={`inline-flex ${iconBox} items-center justify-center bg-[#27282B] border border-[#303135] group-hover:border-[#3A3B3F] transition-colors`}
+  >
+    <svg class={svgSize} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path
+        d="M46 15H23.5C18.8 15 16.5 20.6 19.9 23.8L44.1 40.2C47.5 43.4 45.2 49 40.5 49H18"
+        stroke="#FF3B1F"
+        stroke-width="7.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <circle cx="44.5" cy="24.5" r="2.8" fill="#FF3B1F" opacity="0.45" />
+      <circle cx="19.5" cy="39.5" r="2.8" fill="#FF3B1F" opacity="0.45" />
+    </svg>
+  </span>
+  <span class={`${wordmarkSize} font-bold tracking-[-0.025em] text-[#F3F2EF]`}>
+    Selaps
+  </span>
+</a>

@@ -1,0 +1,71 @@
+---
+import '../styles/global.css';
+import type { Dictionary, Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  t: Dictionary;
+}
+
+const { locale, t } = Astro.props;
+const canonicalUrl = locale === 'el' ? 'https://selaps.app/el/' : 'https://selaps.app/';
+---
+
+<!doctype html>
+<html lang={t.meta.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="theme-color" content="#1B1C1E" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href="https://selaps.app/" />
+    <link rel="alternate" hreflang="el" href="https://selaps.app/el/" />
+    <link rel="alternate" hreflang="x-default" href="https://selaps.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="https://selaps.app/images/demo-poster.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+
+    <!-- Google Fonts: Inter Tight (Latin + Greek) + authentic phone timer overlay fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen bg-[#1B1C1E] text-[#F3F2EF] antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-[#F3F2EF] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#141517]"
+    >
+      {t.nav.skipToContent}
+    </a>
+
+    <!-- Subtle analog 35mm film grain -->
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <slot />
+
+    <script is:inline>
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const trigger = target.closest('[data-open-notify]');
+        if (trigger) {
+          event.preventDefault();
+          window.dispatchEvent(new CustomEvent('selaps:open-notify'));
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+---
+import SelapsLogo from './SelapsLogo.astro';
+import LanguageSwitcher from './islands/LanguageSwitcher';
+import { getLocalePath, type Dictionary, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  t: Dictionary;
+}
+
+const { locale, t } = Astro.props;
+const homePath = getLocalePath(locale);
+---
+
+<footer class="border-t border-[#303135] py-12 sm:py-14 bg-[#1B1C1E]">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <div class="md:col-span-5 flex flex-col gap-3">
+        <SelapsLogo href={homePath} size="sm" />
+        <p class="text-sm leading-relaxed text-[#85868D] max-w-sm">
+          {t.footer.tagline}
+        </p>
+      </div>
+
+      <div class="md:col-span-3 flex flex-col gap-2.5 text-sm">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#85868D]">
+          {t.footer.linksHeading}
+        </p>
+        <a href="#features" class="text-[#B4B4B8] hover:text-[#F3F2EF] transition-colors w-fit">
+          {t.nav.features}
+        </a>
+        <a href="#study-night" class="text-[#B4B4B8] hover:text-[#F3F2EF] transition-colors w-fit">
+          {t.nav.studyNight}
+        </a>
+        <a href="#communities" class="text-[#B4B4B8] hover:text-[#F3F2EF] transition-colors w-fit">
+          {t.nav.communities}
+        </a>
+      </div>
+
+      <div class="md:col-span-2 flex flex-col gap-2.5 text-sm">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#85868D]">
+          {t.footer.socialHeading}
+        </p>
+        <a href="#launch-notify" class="text-[#B4B4B8] hover:text-[#F3F2EF] transition-colors w-fit">
+          Instagram
+        </a>
+        <a href="#launch-notify" class="text-[#B4B4B8] hover:text-[#F3F2EF] transition-colors w-fit">
+          TikTok
+        </a>
+        <a href="mailto:hello@selaps.app" class="text-[#B4B4B8] hover:text-[#F3F2EF] transition-colors w-fit">
+          hello@selaps.app
+        </a>
+      </div>
+
+      <div class="md:col-span-2 flex flex-col md:items-end gap-3">
+        <LanguageSwitcher client:idle locale={locale} ariaLabel="Footer language switcher" />
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-[#303135] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#85868D]">
+      <p>{t.footer.privacyNote}</p>
+      <p class="tabular-nums">{t.footer.copyright}</p>
+    </div>
+  </div>
+</footer>

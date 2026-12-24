@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  /* Selaps Surfaces */
+  --color-canvas: #1B1C1E;
+  --color-card: #27282B;
+  --color-sheet: #2A2B2E;
+  --color-chip: #303135;
+  --color-pill: #3A3B3F;
+  --color-segment: #45464B;
+  --color-oled: #000000;
+
+  /* Selaps Ink & Accents */
+  --color-ink: #F3F2EF;
+  --color-ink-btn: #141517;
+  --color-muted: #B4B4B8;
+  --color-tertiary: #85868D;
+  --color-rec: #FF3B1F;
+  --color-badge: #DB331B;
+
+  /* Colorblind-Safe Subject Palette */
+  --color-cat-blue: #3987E5;
+  --color-cat-amber: #C98500;
+  --color-cat-teal: #199E70;
+  --color-cat-violet: #9085E9;
+  --color-cat-rose: #D55181;
+  --color-cat-green: #008300;
+
+  /* Typography */
+  --font-sans: "Inter Tight", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono-timer: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display-timer: "Bebas Neue", "Inter Tight", sans-serif;
+  --font-hand-timer: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    background-color: #1B1C1E;
+    color: #F3F2EF;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #1B1C1E;
+    color: #F3F2EF;
+    overflow-x: clip;
+    position: relative;
+  }
+
+  ::selection {
+    background-color: rgba(255, 59, 31, 0.28);
+    color: #F3F2EF;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F3F2EF;
+    outline-offset: 2px;
+  }
+}
+
+/* Tabular numbers utility for clocks, streaks, heatmaps, and stats */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle analog 35mm film grain overlay */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Tactile Selaps surfaces & hairline strokes */
+.selaps-card {
+  background-color: #27282B;
+  border: 1px solid #303135;
+}
+
+.selaps-sheet {
+  background-color: #2A2B2E;
+  border: 1px solid #3A3B3F;
+}
+
+.selaps-pill-btn {
+  background-color: #F3F2EF;
+  color: #141517;
+  transition: transform 150ms ease, background-color 150ms ease, opacity 150ms ease;
+}
+
+.selaps-pill-btn:hover {
+  background-color: #FFFFFF;
+}
+
+.selaps-pill-btn:active {
+  transform: scale(0.985);
+}
+
+.selaps-secondary-btn {
+  background-color: #27282B;
+  color: #F3F2EF;
+  border: 1px solid #3A3B3F;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.selaps-secondary-btn:hover {
+  background-color: #303135;
+  border-color: #45464B;
+}
+
+.selaps-secondary-btn:active {
+  transform: scale(0.985);
+}
+
+/* Subtle recording indicator pulse strictly for active live filming dots */
+@keyframes rec-breathe {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.88);
+  }
+}
+
+.animate-rec-dot {
+  animation: rec-breathe 2.2s ease-in-out infinite;
+}
+
+/* Custom range input styling inside phone customizer */
+input[type="range"].selaps-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #303135;
+  height: 4px;
+  border-radius: 999px;
+}
+
+input[type="range"].selaps-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #F3F2EF;
+  cursor: pointer;
+  border: 2px solid #1B1C1E;
+}
+
+input[type="range"].selaps-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #F3F2EF;
+  cursor: pointer;
+  border: 2px solid #1B1C1E;
+}

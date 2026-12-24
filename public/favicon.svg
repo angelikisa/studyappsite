@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="15" fill="#1B1C1E"/>
+  <!-- Continuous S-shaped hourglass ribbon mark -->
+  <path
+    d="M46 15H23.5C18.8 15 16.5 20.6 19.9 23.8L44.1 40.2C47.5 43.4 45.2 49 40.5 49H18"
+    stroke="#FF3B1F"
+    stroke-width="7.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Subtle hourglass top/bottom anchor dots for sand-glass symmetry -->
+  <circle cx="44.5" cy="24.5" r="2.8" fill="#FF3B1F" opacity="0.45"/>
+  <circle cx="19.5" cy="39.5" r="2.8" fill="#FF3B1F" opacity="0.45"/>
+</svg>
