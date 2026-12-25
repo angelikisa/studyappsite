@@ -10,6 +10,7 @@ interface Props {
 
 const { locale, t } = Astro.props;
 const homePath = getLocalePath(locale);
+const legalPrefix = locale === 'el' ? '' : '/en';
 ---
 
 <footer class="border-t border-white/[0.06] bg-[#0B0C0D] py-10 sm:py-12">
@@ -24,15 +25,25 @@ const homePath = getLocalePath(locale);
         <a href="#lock-in" class="hover:text-[#F3F2EF] transition-colors">{t.nav.lockIn}</a>
         <a href="#ritual" class="hover:text-[#F3F2EF] transition-colors">{t.nav.ritual}</a>
         <a href="#stats" class="hover:text-[#F3F2EF] transition-colors">{t.nav.stats}</a>
-        <a href="mailto:hello@selaps.app" class="hover:text-[#F3F2EF] transition-colors">
-          hello@selaps.app
+        <a href="mailto:selaps.app@gmail.com" class="hover:text-[#F3F2EF] transition-colors">
+          selaps.app@gmail.com
         </a>
         <LanguageSwitcher client:idle locale={locale} ariaLabel={t.nav.ariaLanguage} />
       </div>
     </div>
 
-    <div class="pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#85868D]">
-      <div class="flex items-center gap-4">
+    <div class="pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#85868D]">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a href={`${legalPrefix}/privacy.html`} class="hover:text-[#F3F2EF] transition-colors">
+          {t.footer.privacy}
+        </a>
+        <a href={`${legalPrefix}/terms.html`} class="hover:text-[#F3F2EF] transition-colors">
+          {t.footer.terms}
+        </a>
+        <a href={`${legalPrefix}/delete-account.html`} class="hover:text-[#F3F2EF] transition-colors">
+          {t.footer.deleteAccount}
+        </a>
+        <span class="text-white/15" aria-hidden="true">·</span>
         <a href="#launch-notify" class="hover:text-[#F3F2EF] transition-colors">Instagram</a>
         <a href="#launch-notify" class="hover:text-[#F3F2EF] transition-colors">TikTok</a>
       </div>

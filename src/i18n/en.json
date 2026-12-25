@@ -179,6 +179,9 @@
   },
   "footer": {
     "tagline": "Study timelapses with your people. Private on-device by default. No audio ever.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Rules",
+    "deleteAccount": "Delete Account",
     "copyright": "© 2026 Selaps"
   }
 }

@@ -179,6 +179,9 @@
   },
   "footer": {
     "tagline": "Study timelapses με την παρέα σου. Ιδιωτικά στη συσκευή από default. Χωρίς ήχο ποτέ.",
+    "privacy": "Πολιτική απορρήτου",
+    "terms": "Όροι και κανόνες",
+    "deleteAccount": "Διαγραφή λογαριασμού",
     "copyright": "© 2026 Selaps"
   }
 }
