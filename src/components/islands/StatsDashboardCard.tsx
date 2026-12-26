@@ -178,14 +178,13 @@ function useCountUp(target: number, active: boolean, reduced: boolean, durationM
 
 export default function StatsDashboardCard({ locale, copy }: StatsDashboardCardProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
-  const inView = useInView(cardRef, { once: true, amount: 0.25 });
+  const inView = useInView(cardRef, { once: true, amount: 0.2 });
   const prefersReduced = Boolean(useReducedMotion());
 
-  const [tab, setTab] = useState<'history' | 'numbers'>('history');
+  const [tab, setTab] = useState<'stats' | 'challenges'>('stats');
   const [activeBarIdx, setActiveBarIdx] = useState<number | null>(3);
-  const [activeDot, setActiveDot] = useState<HeatmapDot>(HEATMAP_DOTS[13]); // Jan 14 default
+  const [activeDot, setActiveDot] = useState<HeatmapDot>(HEATMAP_DOTS[13]);
 
-  // Animated count-ups for 32h 54m (1974 mins), 30 sessions, 4h 42m (282 mins)
   const totalMinutes = useCountUp(1974, inView, prefersReduced, 1200);
   const totalSessions = useCountUp(30, inView, prefersReduced, 1050);
   const longestMinutes = useCountUp(282, inView, prefersReduced, 1100);
@@ -200,24 +199,24 @@ export default function StatsDashboardCard({ locale, copy }: StatsDashboardCardP
   const sessionsLabel =
     locale === 'el' ? `${totalSessions} συνεδρίες` : `${totalSessions} sessions`;
 
-  const dotColors = ['#9085E9', '#3987E5', '#D55181', '#C98500', '#199E70'];
+  const catColors = ['#3987E5', '#C98500', '#199E70', '#9085E9', '#D55181', '#008300'];
 
   return (
     <div ref={cardRef} className="w-full">
-      <TiltParallaxFrame maxTilt={4.5} parallaxOffset={18} sheenRadius={440}>
-        <div className="opal-card rounded-[32px] p-6 sm:p-8 lg:p-10 relative overflow-hidden">
-          {/* Header Row: Pill Toggles YOUR HISTORY / YOUR NUMBERS */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.07]">
+      <TiltParallaxFrame maxTilt={4} parallaxOffset={16} sheenRadius={440}>
+        <div className="opal-card rounded-[30px] p-5 sm:p-7 lg:p-8 relative overflow-hidden">
+          {/* Header: STATISTICS / CHALLENGES Pill Toggle */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/[0.07]">
             <div>
               <div
                 role="tablist"
-                aria-label={locale === 'el' ? 'Προβολή στατιστικών' : 'Stats view'}
+                aria-label={locale === 'el' ? 'Προβολή στατιστικών και challenges' : 'Statistics and challenges view'}
                 className="inline-flex items-center rounded-full bg-[#0B0C0D] p-1 border border-white/[0.09]"
               >
                 {(
                   [
-                    { id: 'history', label: copy.tabHistory },
-                    { id: 'numbers', label: copy.tabNumbers },
+                    { id: 'stats', label: copy.tabStats },
+                    { id: 'challenges', label: copy.tabChallenges },
                   ] as const
                 ).map((item) => {
                   const active = tab === item.id;
@@ -244,28 +243,28 @@ export default function StatsDashboardCard({ locale, copy }: StatsDashboardCardP
                   );
                 })}
               </div>
-              <p className="mt-2.5 text-xs text-[#85868D]">
-                {tab === 'history' ? copy.subtitleHistory : copy.subtitleNumbers}
+              <p className="mt-2 text-xs text-[#85868D]">
+                {tab === 'stats' ? copy.subtitleStats : copy.subtitleChallenges}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-[#199E70]/15 border border-[#199E70]/30 px-3 py-1 text-xs font-semibold text-[#199E70] tabular-nums">
-                {copy.streakBadge}
+              <span className="rounded-full bg-[#199E70]/15 border border-[#199E70]/30 px-3 py-1 text-[11px] font-semibold text-[#199E70]">
+                {copy.noAdsBadge}
               </span>
-              <span className="rounded-full bg-white/[0.05] border border-white/[0.09] px-3 py-1 text-xs font-medium text-[#B4B4B8]">
+              <span className="rounded-full bg-white/[0.05] border border-white/[0.09] px-3 py-1 text-[11px] font-medium text-[#B4B4B8]">
                 {copy.manualBadge}
               </span>
             </div>
           </div>
 
-          {/* Oversized Tabular Headline Metrics (Opal Signature) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 py-7 border-b border-white/[0.07]">
+          {/* Oversized Tabular Metrics */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 py-6 border-b border-white/[0.07]">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#85868D]">
                 {copy.metric1Label}
               </p>
-              <p className="mt-1.5 text-4xl sm:text-5xl font-bold tracking-[-0.04em] text-[#F3F2EF] tabular-nums">
+              <p className="mt-1 text-3xl lg:text-[2rem] xl:text-4xl font-bold tracking-[-0.04em] text-[#F3F2EF] tabular-nums whitespace-nowrap">
                 {formatDuration(totalMinutes)}
               </p>
             </div>
@@ -273,7 +272,7 @@ export default function StatsDashboardCard({ locale, copy }: StatsDashboardCardP
               <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#85868D]">
                 {copy.metric2Label}
               </p>
-              <p className="mt-1.5 text-4xl sm:text-5xl font-bold tracking-[-0.04em] text-[#F3F2EF] tabular-nums">
+              <p className="mt-1 text-3xl lg:text-[1.75rem] xl:text-[2rem] font-bold tracking-[-0.04em] text-[#F3F2EF] tabular-nums whitespace-nowrap">
                 {sessionsLabel}
               </p>
             </div>
@@ -281,32 +280,32 @@ export default function StatsDashboardCard({ locale, copy }: StatsDashboardCardP
               <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#85868D]">
                 {copy.metric3Label}
               </p>
-              <p className="mt-1.5 text-4xl sm:text-5xl font-bold tracking-[-0.04em] text-[#F3F2EF] tabular-nums">
+              <p className="mt-1 text-3xl lg:text-[2rem] xl:text-4xl font-bold tracking-[-0.04em] text-[#F3F2EF] tabular-nums whitespace-nowrap">
                 {formatDuration(longestMinutes)}
               </p>
             </div>
           </div>
 
-          {/* Dynamic Body: History (Bars + Glowing Dot-Matrix Heatmap) vs Numbers (Subjects + Unis + Communities) */}
+          {/* Dynamic Body: STATISTICS vs CHALLENGES */}
           <AnimatePresence mode="wait">
-            {tab === 'history' ? (
+            {tab === 'stats' ? (
               <motion.div
-                key="history"
+                key="stats"
                 initial={prefersReduced ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.24 }}
-                className="pt-7 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
+                className="pt-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"
               >
-                {/* Left: Animated Stacked Subject Bars */}
-                <div className="lg:col-span-6 rounded-2xl bg-[#0E0F11] border border-white/[0.07] p-5 flex flex-col justify-between">
-                  <div className="flex items-center justify-between gap-2 mb-5">
+                {/* Animated Stacked Category Bars */}
+                <div className="rounded-2xl bg-[#0E0F11] border border-white/[0.07] p-4 sm:p-5 flex flex-col justify-between">
+                  <div className="flex items-center justify-between gap-2 mb-4">
                     <div>
                       <p className="text-sm font-semibold text-[#F3F2EF]">{copy.barsTitle}</p>
                       <p className="text-[11px] text-[#85868D]">{copy.barsHint}</p>
                     </div>
                     {activeBarIdx !== null && WEEKLY_BARS[activeBarIdx] && (
-                      <span className="rounded-full bg-[#27282B] border border-white/[0.1] px-3 py-1 text-xs font-semibold text-[#F3F2EF] tabular-nums">
+                      <span className="rounded-full bg-[#27282B] border border-white/[0.1] px-2.5 py-1 text-[11px] font-semibold text-[#F3F2EF] tabular-nums whitespace-nowrap shrink-0">
                         {locale === 'el'
                           ? `${WEEKLY_BARS[activeBarIdx].dayEl} · ${WEEKLY_BARS[activeBarIdx].totalHoursEl}`
                           : `${WEEKLY_BARS[activeBarIdx].dayEn} · ${WEEKLY_BARS[activeBarIdx].totalHours}`}
@@ -314,7 +313,7 @@ export default function StatsDashboardCard({ locale, copy }: StatsDashboardCardP
                     )}
                   </div>
 
-                  <div className="grid grid-cols-7 gap-2.5 sm:gap-3 items-end h-44 pt-4">
+                  <div className="grid grid-cols-7 gap-2 items-end h-40 pt-4">
                     {WEEKLY_BARS.map((bar, idx) => {
                       const isActive = activeBarIdx === idx;
                       return (
@@ -326,7 +325,6 @@ export default function StatsDashboardCard({ locale, copy }: StatsDashboardCardP
                           onClick={() => setActiveBarIdx(idx)}
                           className="group relative flex flex-col items-center justify-end h-full gap-2 cursor-pointer focus:outline-none"
                         >
-                          {/* Floating Hover Tooltip */}
                           <span
                             className={`pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#F3F2EF] px-2 py-0.5 text-[10px] font-bold text-[#141517] tabular-nums shadow-lg transition-opacity duration-150 ${
                               isActive ? 'opacity-100' : 'opacity-0'
@@ -335,7 +333,7 @@ export default function StatsDashboardCard({ locale, copy }: StatsDashboardCardP
                             {locale === 'el' ? bar.totalHoursEl : bar.totalHours}
                           </span>
 
-                          <div className="w-full max-w-[30px] h-full flex items-end">
+                          <div className="w-full max-w-[26px] h-full flex items-end">
                             <motion.div
                               initial={prefersReduced ? { scaleY: 1 } : { scaleY: 0 }}
                               animate={inView ? { scaleY: 1 } : { scaleY: 0 }}
@@ -358,7 +356,7 @@ export default function StatsDashboardCard({ locale, copy }: StatsDashboardCardP
                                 <span
                                   key={sIdx}
                                   style={{ height: `${seg.pct}%`, backgroundColor: seg.color }}
-                                  className="w-full rounded-[6px]"
+                                  className="w-full rounded-[5px]"
                                 />
                               ))}
                             </motion.div>
@@ -377,20 +375,16 @@ export default function StatsDashboardCard({ locale, copy }: StatsDashboardCardP
                   </div>
                 </div>
 
-                {/* Right: Glowing Dot-Matrix Monthly Heatmap Calendar */}
-                <div className="lg:col-span-6 rounded-2xl bg-[#0E0F11] border border-white/[0.07] p-5 flex flex-col justify-between">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                {/* Glowing Dot-Matrix Monthly Calendar */}
+                <div className="rounded-2xl bg-[#0E0F11] border border-white/[0.07] p-4 sm:p-5 flex flex-col justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div>
                       <p className="text-sm font-semibold text-[#F3F2EF]">{copy.heatmapTitle}</p>
                       <p className="text-[11px] text-[#85868D]">{copy.heatmapHint}</p>
                     </div>
-                    <span className="rounded-full bg-white/[0.05] border border-white/[0.09] px-2.5 py-1 text-[10px] font-medium text-[#B4B4B8]">
-                      {copy.groupBadge}
-                    </span>
                   </div>
 
-                  {/* Dot-Matrix Grid */}
-                  <div className="grid grid-cols-7 gap-3 py-2 place-items-center">
+                  <div className="grid grid-cols-7 gap-2.5 py-2 place-items-center">
                     {HEATMAP_DOTS.map((dot, idx) => {
                       const selected = activeDot.day === dot.day;
                       return (
@@ -400,13 +394,13 @@ export default function StatsDashboardCard({ locale, copy }: StatsDashboardCardP
                           initial={prefersReduced ? { scale: 1, opacity: 1 } : { scale: 0.4, opacity: 0 }}
                           animate={inView ? { scale: 1, opacity: 1 } : { scale: 0.4, opacity: 0 }}
                           transition={{ duration: 0.35, delay: idx * 0.015 }}
-                          whileHover={{ scale: 1.32 }}
+                          whileHover={{ scale: 1.3 }}
                           whileTap={{ scale: 0.92 }}
                           onMouseEnter={() => setActiveDot(dot)}
                           onFocus={() => setActiveDot(dot)}
                           onClick={() => setActiveDot(dot)}
-                          aria-label={`${locale === 'el' ? `${dot.day} Ιαν` : `Jan ${dot.day}`}: ${locale === 'el' ? dot.durationEl : dot.durationEn}`}
-                          className={`relative h-5 w-5 sm:h-6 sm:w-6 rounded-full cursor-pointer transition-all ${
+                          aria-label={`${locale === 'el' ? `${dot.day} Δεκ` : `Dec ${dot.day}`}: ${locale === 'el' ? dot.durationEl : dot.durationEn}`}
+                          className={`relative h-5 w-5 rounded-full cursor-pointer transition-all ${
                             DOT_STYLES[dot.level]
                           } ${selected ? 'ring-2 ring-[#F3F2EF] ring-offset-2 ring-offset-[#0E0F11]' : ''}`}
                         />
@@ -414,14 +408,13 @@ export default function StatsDashboardCard({ locale, copy }: StatsDashboardCardP
                     })}
                   </div>
 
-                  {/* Active Dot Live Tooltip Readout */}
-                  <div className="mt-4 rounded-xl bg-[#161719] border border-white/[0.09] px-4 py-3 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
+                  <div className="mt-3 rounded-xl bg-[#161719] border border-white/[0.09] px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
                       <span
                         className={`h-2.5 w-2.5 rounded-full shrink-0 ${DOT_STYLES[activeDot.level]}`}
                       />
                       <span className="text-xs font-semibold text-[#F3F2EF] tabular-nums">
-                        {locale === 'el' ? `${activeDot.day} Ιαν` : `Jan ${activeDot.day}`}
+                        {locale === 'el' ? `${activeDot.day} Δεκ` : `Dec ${activeDot.day}`}
                       </span>
                       <span className="text-[#85868D]">·</span>
                       <span className="text-xs font-bold text-[#F3F2EF] tabular-nums">
@@ -439,88 +432,96 @@ export default function StatsDashboardCard({ locale, copy }: StatsDashboardCardP
                 </div>
               </motion.div>
             ) : (
+              /* CHALLENGES TAB: Personal & Group/Friend Challenges */
               <motion.div
-                key="numbers"
+                key="challenges"
                 initial={prefersReduced ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.24 }}
-                className="pt-7 grid grid-cols-1 lg:grid-cols-12 gap-8"
+                className="pt-6 grid grid-cols-1 md:grid-cols-2 gap-6"
               >
-                {/* Subject Breakdown */}
-                <div className="lg:col-span-6 rounded-2xl bg-[#0E0F11] border border-white/[0.07] p-5 flex flex-col gap-3.5">
-                  <div className="flex items-center justify-between">
-                    <p className="text-sm font-semibold text-[#F3F2EF]">{copy.barsTitle}</p>
-                    <span className="text-xs text-[#85868D] tabular-nums">{copy.metric1Value}</span>
-                  </div>
-                  <div className="flex flex-col gap-3">
-                    {copy.subjects.map((sub, idx) => {
-                      const widths = [88, 68, 56, 44];
-                      return (
-                        <div key={sub.name} className="flex flex-col gap-1.5">
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="inline-flex items-center gap-2 font-medium text-[#F3F2EF]">
-                              <span
-                                className="h-2 w-2 rounded-full"
-                                style={{ backgroundColor: sub.color }}
-                              />
-                              {sub.name}
-                            </span>
-                            <span className="tabular-nums text-[#B4B4B8]">{sub.hours}</span>
-                          </div>
-                          <div className="h-2 rounded-full bg-white/[0.05] overflow-hidden">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              animate={{ width: `${widths[idx % widths.length]}%` }}
-                              transition={{ duration: 0.65, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                              style={{ backgroundColor: sub.color }}
-                              className="h-full rounded-full"
-                            />
-                          </div>
+                {/* Personal Challenges (target hours / target date) */}
+                <div className="rounded-2xl bg-[#0E0F11] border border-white/[0.07] p-4 sm:p-5 flex flex-col gap-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#85868D]">
+                    {copy.personalHeading}
+                  </p>
+                  {copy.personalChallenges.map((ch, idx) => (
+                    <div key={ch.title} className="rounded-xl bg-[#161719] border border-white/[0.07] p-3.5 flex flex-col gap-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <p className="text-sm font-semibold text-[#F3F2EF]">{ch.title}</p>
+                          <p className="text-[11px] text-[#85868D]">{ch.meta}</p>
                         </div>
-                      );
-                    })}
-                  </div>
+                        <span className="text-xs font-bold text-[#F3F2EF] tabular-nums shrink-0">
+                          {ch.pct}%
+                        </span>
+                      </div>
+                      <div className="h-2 rounded-full bg-white/[0.06] overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${ch.pct}%` }}
+                          transition={{ duration: 0.65, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                          style={{ backgroundColor: ch.color }}
+                          className="h-full rounded-full"
+                        />
+                      </div>
+                      <p className="text-[11px] text-[#B4B4B8] tabular-nums">{ch.progress}</p>
+                    </div>
+                  ))}
                 </div>
 
-                {/* Greek Universities & Anonymous-by-Default Communities */}
-                <div className="lg:col-span-6 rounded-2xl bg-[#0E0F11] border border-white/[0.07] p-5 flex flex-col justify-between gap-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-semibold text-[#F3F2EF]">{copy.groupBadge}</p>
-                    <span className="rounded-full bg-white/[0.06] border border-white/[0.09] px-2.5 py-0.5 text-[10px] font-medium text-[#B4B4B8]">
-                      {copy.anonBadge}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {copy.universities.map((uni) => (
-                      <span
-                        key={uni}
-                        className="rounded-xl bg-[#161719] border border-white/[0.09] px-3 py-1.5 text-xs font-semibold text-[#F3F2EF]"
-                      >
-                        {uni}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="pt-3 border-t border-white/[0.07] flex flex-wrap gap-2">
-                    {copy.communities.map((comm, idx) => (
-                      <span
-                        key={comm}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#1B1C1E] border border-white/[0.08] px-3 py-1.5 text-xs text-[#F3F2EF]"
-                      >
-                        <span
-                          className="h-1.5 w-1.5 rounded-full"
-                          style={{ backgroundColor: dotColors[idx % dotColors.length] }}
+                {/* Group & Friend Challenges */}
+                <div className="rounded-2xl bg-[#0E0F11] border border-white/[0.07] p-4 sm:p-5 flex flex-col gap-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#85868D]">
+                    {copy.groupHeading}
+                  </p>
+                  {copy.groupChallenges.map((ch, idx) => (
+                    <div key={ch.title} className="rounded-xl bg-[#161719] border border-white/[0.07] p-3.5 flex flex-col gap-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <p className="text-sm font-semibold text-[#F3F2EF]">{ch.title}</p>
+                          <p className="text-[11px] text-[#85868D]">{ch.meta}</p>
+                        </div>
+                        <span className="text-xs font-bold text-[#F3F2EF] tabular-nums shrink-0">
+                          {ch.pct}%
+                        </span>
+                      </div>
+                      <div className="h-2 rounded-full bg-white/[0.06] overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${ch.pct}%` }}
+                          transition={{ duration: 0.65, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                          style={{ backgroundColor: ch.color }}
+                          className="h-full rounded-full"
                         />
-                        {comm}
-                      </span>
-                    ))}
-                  </div>
+                      </div>
+                      <p className="text-[11px] text-[#B4B4B8] tabular-nums">{ch.progress}</p>
+                    </div>
+                  ))}
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
+
+          {/* Bottom Strip: Broad Focus Categories & University Communities */}
+          <div className="mt-6 pt-5 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              {copy.categories.map((cat, idx) => (
+                <span
+                  key={cat}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] border border-white/[0.08] px-3 py-1 text-[11px] text-[#F3F2EF]/90"
+                >
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: catColors[idx % catColors.length] }}
+                  />
+                  {cat}
+                </span>
+              ))}
+            </div>
+            <span className="text-[11px] text-[#85868D]">{copy.uniBadge}</span>
+          </div>
         </div>
       </TiltParallaxFrame>
     </div>

@@ -1,184 +1,171 @@
 {
   "meta": {
     "lang": "en",
-    "title": "Selaps — Put the phone down. Film the work.",
-    "description": "Black-screen study timelapses with your close circle. Launching across 25 Greek universities and 50+ majors ahead of early-2027 finals."
+    "title": "Selaps — Track your time. Timelapse what you do.",
+    "description": "Selaps tracks your time while you study, work, or focus on anything you want, and turns every session into a timelapse. Simple statistics, challenges, groups, and university communities."
   },
   "nav": {
-    "lockIn": "Lock In",
-    "ritual": "The Ritual",
-    "stats": "Your Hours",
-    "studyNight": "Study Night",
+    "lockIn": "Focus & Film",
+    "ritual": "Style",
+    "stats": "Stats & Groups",
+    "studyNight": "How It Feels",
     "getApp": "Get the App",
     "skipToContent": "Skip to content",
     "ariaPrimary": "Primary navigation",
     "ariaLanguage": "Language switcher"
   },
   "hero": {
-    "eyebrow": "25 Greek universities · 50+ majors · Early-2027 finals",
-    "headlineLine1": "Put the phone down.",
-    "headlineLine2": "Film the work.",
-    "subheadline": "Black-screen study timelapses with your closest friends. Zero audio, private on-device by default.",
+    "eyebrow": "Coming soon to Android & iOS",
+    "headlineLine1": "Track your time.",
+    "headlineLine2": "Timelapse what you do.",
+    "subheadline": "Selaps tracks your time while you study, work, or focus on anything you want — and turns every session into a timelapse.",
     "cta": "Get the App",
-    "scrollCue": "Scroll to explore",
+    "scrollCue": "See the real app",
     "appStoreLabel": "App Store",
     "playStoreLabel": "Google Play",
     "comingSoon": "Coming Soon",
     "notify": {
-      "placeholder": "your.email@uni.gr",
+      "placeholder": "you@example.com",
       "button": "Notify me at launch",
       "submitting": "Saving...",
-      "helper": "One invite email right before early-2027 finals. Zero spam.",
+      "helper": "One email when Selaps launches on Android & iOS. No spam, no ads.",
       "invalidEmail": "Enter a valid email address.",
       "successTitle": "You're on the launch list.",
-      "successBody": "We'll ping {email} the moment doors open for early-2027 finals.",
+      "successBody": "We'll ping {email} as soon as Selaps opens on Android & iOS.",
       "changeEmail": "Use another email",
-      "modalTitle": "Selaps arrives for early-2027 finals",
-      "modalSubtitle": "Launching first across 25 Greek universities and 50+ majors on iOS & Android. Drop your email and we'll send your invite link first.",
+      "modalTitle": "Selaps is coming soon to Android & iOS",
+      "modalSubtitle": "Track your time and turn studying, work, or any focus session into a timelapse. Leave your email and we'll let you know the moment it's out.",
       "closeLabel": "Close dialog"
     }
   },
   "spotlights": {
     "lockIn": {
-      "eyebrow": "01 · Live Circle & OLED Filming",
-      "heading": "It's time to lock in.",
-      "body": "See who's timelapsing right now in a calm chronological feed of close friends. When you start Stopwatch, Countdown, or Pomodoro, your screen fades to pure OLED black after 15 seconds — no audio ever recorded, and every sharing switch starts OFF.",
+      "eyebrow": "01 · Focus, Film & Live Friends",
+      "heading": "Put your phone down. Keep the proof.",
+      "body": "Start a Stopwatch, Countdown, or Pomodoro session for studying, work, or anything you focus on. After 15 seconds your screen dims to pure OLED black — no audio is ever recorded, and you don't even need an account to film. Your videos stay on your phone, and you only share them with friends if you choose to.",
       "highlights": [
-        "Dims to true OLED black after 15s with a subtle ring clock",
-        "No microphone access — zero audio ever recorded",
-        "Chronological close-friends feed · Share switches default OFF"
+        "Stopwatch, Countdown, or Pomodoro · Auto-dims to OLED black after 15s",
+        "Zero audio ever recorded · Works without an account",
+        "See friends timelapsing live · Videos stay on your phone until you share"
       ],
       "phone": {
-        "modeFeed": "Friends Live",
-        "modeOled": "OLED Screen",
-        "greeting": "Tonight's Circle",
-        "timelapsingNow": "Timelapsing Now",
-        "liveLabel": "LIVE",
-        "noAudio": "No audio",
-        "postUser": "Nikos K.",
-        "postUni": "NTUA · ECE",
-        "postSubject": "Algorithms",
-        "postDuration": "2h 18m → 30s",
-        "postTime": "22:14",
-        "postCaption": "Two chapters down before 01:00. Third coffee earned.",
-        "likeAria": "Like timelapse",
-        "oledDimBadge": "OLED dimmed after 15s",
-        "oledSilent": "Mic never touched",
-        "oledSubject": "Organic Chemistry",
-        "oledElapsed": "01:42:18",
-        "oledPrivacy": "Stays on-device · Share switches OFF",
-        "stories": [
-          { "name": "Elena", "subject": "Civil Law", "elapsed": "1h 12m", "live": true, "color": "#D55181" },
-          { "name": "Giorgos", "subject": "Calc II", "elapsed": "48m", "live": true, "color": "#3987E5" },
-          { "name": "Maria", "subject": "Anatomy", "elapsed": "2h 05m", "live": true, "color": "#199E70" },
-          { "name": "Kostas", "subject": "Thesis", "elapsed": "Today", "live": false, "color": "#C98500" }
-        ]
+        "tabDemo": "App Demo",
+        "tabFeed": "Home Feed",
+        "playAria": "Play demo video",
+        "pauseAria": "Pause demo video",
+        "captionDemo": "Real screen recording of Selaps in action",
+        "captionFeed": "Real Home Feed with live friends & timelapses"
       }
     },
     "ritual": {
       "eyebrow": "02 · Post-Session Styling",
       "heading": "The post-session ritual.",
-      "body": "Stop the clock and turn two quiet hours into a crisp 10 to 90 second study film. Drag your timer overlay anywhere on the frame, swap across 8 hand-picked typefaces and 3 clock styles, and keep it private or drop it to your friends.",
+      "body": "When you finish a session, turn hours of focus into a clean 10 to 90 second timelapse. Adjust the clip length and timer size, pick from hand-picked clock fonts like Clean, Tall, Code, or Book, and switch between Dark, Light, and Plain clock styles before saving locally or sharing.",
       "highlights": [
-        "Trim any session cleanly between 10 and 90 seconds",
-        "8 timer fonts, 3 clock styles, draggable anywhere on frame",
-        "Saved locally first — share to friends or groups only when you flip it on"
+        "Customize clip length (10–90s) and timer overlay size",
+        "Hand-picked timer fonts and Dark, Light, or Plain clock styles",
+        "Add titles, categories, notes, or photos — private by default"
       ],
       "phone": {
-        "tabStyle": "Style Clip",
-        "tabDemo": "Product Film",
-        "subjectLabel": "Library Session",
-        "elapsed": "02:14:08",
-        "clipLength": "Clip length",
-        "fontLabel": "Timer font (8)",
-        "styleLabel": "Clock style (3)",
-        "dragHint": "Tap frame to reposition clock",
-        "styles": {
-          "minimal": "Minimal",
-          "pill": "Pill",
-          "editorial": "Ring"
-        },
-        "shareLabel": "Share to Close Friends",
-        "offBadge": "OFF by default",
-        "demoTitle": "AI Product Demo · 00:45",
-        "demoCaption": "Drop public/demo/selaps-demo.mp4 to play native film right inside the frame.",
-        "demoPlay": "Preview film"
+        "caption": "Real post-session editor — Length, Size, Fonts & Dark/Light/Plain"
       }
     },
     "stats": {
-      "eyebrow": "03 · Private Analytics & Study Groups",
-      "heading": "Every hour, counted.",
-      "body": "Your personal weekly, monthly, and yearly analytics live privately on your device — alongside streaks and manual sessions. When finals hit, join invite-only tables up to 50 friends, or slip anonymously into your university, major, and late-night communities.",
+      "eyebrow": "03 · Statistics, Challenges & Groups",
+      "heading": "Every hour, counted. Every pace, kept.",
+      "body": "Follow your hours with simple statistics by category — and set custom personal challenges (by target hours or target date) or team up on group challenges to keep your pace going. Create invite-only groups of up to 50 friends with a shared calendar, leaderboard, and categories, and join your university's community anonymously by default.",
+      "groupPhoneCaption": "Real Group screen — Leaderboard, Calendar & Members (up to 50 friends)",
       "card": {
-        "tabHistory": "YOUR HISTORY",
-        "tabNumbers": "YOUR NUMBERS",
-        "subtitleHistory": "January 2027 · Private on-device + Finals Table",
-        "subtitleNumbers": "Monthly breakdown · 25 Greek universities · 50+ majors",
-        "metric1Label": "Focused time",
+        "tabStats": "STATISTICS",
+        "tabChallenges": "CHALLENGES",
+        "subtitleStats": "Simple on-device statistics by category · Works with or without an account",
+        "subtitleChallenges": "Personal goals & shared group challenges to keep your pace going",
+        "metric1Label": "This month",
         "metric1Value": "32h 54m",
         "metric2Label": "Sessions logged",
         "metric2Value": "30 sessions",
-        "metric3Label": "Longest night",
+        "metric3Label": "Longest session",
         "metric3Value": "4h 42m",
-        "streakBadge": "11-day streak",
-        "manualBadge": "+ Manual session",
-        "barsTitle": "Weekly subject balance",
+        "noAdsBadge": "No ads · No tracking",
+        "manualBadge": "+ Manual sessions",
+        "barsTitle": "Weekly hours by category",
         "barsHint": "Hover any day",
-        "heatmapTitle": "Monthly dot-matrix heatmap",
-        "heatmapHint": "Hover or tap any dot",
-        "groupBadge": "Invite-only · 14/50 friends",
-        "anonBadge": "Anonymous by default",
-        "subjects": [
-          { "name": "Algorithms", "hours": "11h 20m", "color": "#3987E5" },
-          { "name": "Civil Law", "hours": "8h 45m", "color": "#C98500" },
-          { "name": "Anatomy", "hours": "7h 10m", "color": "#199E70" },
-          { "name": "Thesis", "hours": "5h 39m", "color": "#D55181" }
+        "heatmapTitle": "Monthly activity calendar",
+        "heatmapHint": "Hover or tap any day",
+        "groupBadge": "Groups up to 50 · Shared calendar",
+        "uniBadge": "University communities · Anonymous by default",
+        "personalHeading": "Personal Challenges",
+        "groupHeading": "Group & Friend Challenges",
+        "personalChallenges": [
+          {
+            "title": "40h Deep Work Sprint",
+            "meta": "Target: 40h · By Jan 31",
+            "progress": "28h 15m / 40h",
+            "pct": 71,
+            "color": "#3987E5"
+          },
+          {
+            "title": "Algorithms Exam Prep",
+            "meta": "Target: 25h · 9 days left",
+            "progress": "19h 40m / 25h",
+            "pct": 79,
+            "color": "#C98500"
+          }
         ],
-        "communities": [
-          "Night owls",
-          "Library regulars",
-          "Thesis survivors",
-          "Third coffee",
-          "Studying next to a cat"
+        "groupChallenges": [
+          {
+            "title": "Finals Squad · 100h Week",
+            "meta": "5 friends · Shared leaderboard",
+            "progress": "93h 48m / 100h",
+            "pct": 94,
+            "color": "#199E70"
+          },
+          {
+            "title": "Weekend Build & Write",
+            "meta": "Group challenge · 12h target",
+            "progress": "8h 30m / 12h",
+            "pct": 71,
+            "color": "#9085E9"
+          }
         ],
-        "universities": ["NKUA (ΕΚΠΑ)", "NTUA (ΕΜΠ)", "AUTH (ΑΠΘ)", "AUEB (ΟΠΑ)", "+21 more"]
+        "categories": ["Studying", "Work", "Coding", "Reading", "Writing", "University Communities"]
       }
     }
   },
   "journal": {
-    "eyebrow": "One night during finals",
-    "heading": "Three frames from a real study night.",
+    "eyebrow": "Study, work, or anything you focus on",
+    "heading": "Three moments from a real focus session.",
     "moments": [
       {
         "time": "20:10",
-        "label": "Prop the phone. Screen goes OLED black.",
-        "meta": "Stopwatch · Silent",
+        "label": "Start the timer. Screen fades to OLED black.",
+        "meta": "Stopwatch · Pomodoro · Silent",
         "image": "/images/study-2010.jpg",
-        "alt": "Student desk at 20:10 with open spiral notebook, warm tungsten lamp, coffee mug, and black phone propped on textbooks"
+        "alt": "Desk setup at 20:10 with open notebook, warm lamp, coffee mug, and smartphone propped to film a timelapse"
       },
       {
         "time": "21:35",
-        "label": "Quiet company across the city.",
-        "meta": "3 friends live",
+        "label": "Stay in flow — alone or alongside friends.",
+        "meta": "No ads · No distractions",
         "image": "/images/study-2135.jpg",
-        "alt": "University student writing notes in an evening library under warm lamp light"
+        "alt": "Person deeply focused writing notes under warm evening lamp light"
       },
       {
         "time": "22:45",
-        "label": "Two hours cut down to thirty seconds.",
-        "meta": "Saved on-device",
+        "label": "Save the timelapse to your phone. Share only if you want.",
+        "meta": "10–90s clip · On-device first",
         "image": "/images/study-2245.jpg",
-        "alt": "Quiet late-night student desk after wrapping up with closed textbook, empty mug, and rain-speckled window"
+        "alt": "Quiet desk at night after finishing a focus session with closed notebook and mug"
       }
     ]
   },
   "finalCta": {
-    "eyebrow": "Early-2027 Finals · 25 Greek Universities · 50+ Majors",
-    "heading": "The clock is waiting.",
-    "subheading": "Leave your email for first access on iOS & Android before finals begin."
+    "eyebrow": "Coming soon to Android & iOS",
+    "heading": "Track your time. Keep your pace.",
+    "subheading": "Leave your email and we'll ping you the moment Selaps is ready to download."
   },
   "footer": {
-    "tagline": "Study timelapses with your people. Private on-device by default. No audio ever.",
+    "tagline": "Track your time and make timelapses for studying, work, or anything you do. No ads, no tracking, no audio ever.",
     "privacy": "Privacy Policy",
     "terms": "Terms & Rules",
     "deleteAccount": "Delete Account",
