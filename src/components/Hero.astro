@@ -1,4 +1,5 @@
 ---
+import HeroInteractive from './islands/HeroInteractive';
 import type { Dictionary } from '../i18n';
 
 interface Props {
@@ -9,16 +10,15 @@ const { t } = Astro.props;
 ---
 
 <section class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#0B0C0D] px-5 sm:px-8">
-  <!-- Full-bleed atmospheric 35mm study night frame with subtle parallax -->
+  <!-- Full-bleed atmospheric 35mm study night frame -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
     <img
       src="/images/hero-cinematic.jpg"
       alt=""
       data-hero-parallax
       fetchpriority="high"
-      class="h-full w-full object-cover object-center scale-[1.06] will-change-transform"
+      class="h-full w-full object-cover object-center scale-[1.05] will-change-transform"
     />
-    <!-- Subtle cinematic vignette + seamless bottom fade into obsidian canvas -->
     <div
       class="absolute inset-0 bg-gradient-to-b from-[#0B0C0D]/72 via-[#0B0C0D]/42 to-[#0B0C0D]"
     ></div>
@@ -27,48 +27,19 @@ const { t } = Astro.props;
     ></div>
   </div>
 
-  <!-- Centered BeReal-inspired Flagship Hero Content -->
-  <div class="relative z-10 mx-auto max-w-4xl text-center flex flex-col items-center pt-14 pb-10">
-    <p
-      data-reveal
-      class="text-xs sm:text-[13px] font-medium tracking-[0.06em] text-[#F3F2EF]/68 tabular-nums"
-    >
-      {t.hero.eyebrow}
-    </p>
+  <HeroInteractive
+    client:load
+    eyebrow={t.hero.eyebrow}
+    headlineLine1={t.hero.headlineLine1}
+    headlineLine2={t.hero.headlineLine2}
+    subheadline={t.hero.subheadline}
+    cta={t.hero.cta}
+  />
 
-    <h1
-      data-reveal
-      data-reveal-delay="1"
-      class="mt-5 text-5xl sm:text-7xl lg:text-[5.5rem] font-bold leading-[0.98] tracking-[-0.04em] text-[#F3F2EF] drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
-    >
-      <span class="block">{t.hero.headlineLine1}</span>
-      <span class="block text-[#F3F2EF]/92">{t.hero.headlineLine2}</span>
-    </h1>
-
-    <p
-      data-reveal
-      data-reveal-delay="2"
-      class="mt-6 text-base sm:text-xl leading-relaxed text-[#F3F2EF]/76 max-w-xl"
-    >
-      {t.hero.subheadline}
-    </p>
-
-    <div data-reveal data-reveal-delay="3" class="mt-10 flex items-center justify-center">
-      <button
-        type="button"
-        data-open-notify
-        class="selaps-pill-btn inline-flex items-center gap-2 rounded-full px-8 py-4 text-base font-semibold tracking-[-0.01em] cursor-pointer shadow-[0_16px_50px_rgba(0,0,0,0.5)]"
-      >
-        <span>{t.hero.cta}</span>
-        <span aria-hidden="true" class="text-sm leading-none">↗</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Minimal bottom scroll cue -->
+  <!-- Minimal bottom scroll cue (sentence case, quiet chrome) -->
   <a
     href="#lock-in"
-    class="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 inline-flex flex-col items-center gap-2 text-[11px] font-medium tracking-[0.12em] uppercase text-[#F3F2EF]/50 hover:text-[#F3F2EF]/90 transition-colors"
+    class="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 inline-flex flex-col items-center gap-1.5 text-xs font-medium text-[#F3F2EF]/55 hover:text-[#F3F2EF]/90 transition-colors"
   >
     <span>{t.hero.scrollCue}</span>
     <svg class="h-4 w-4 animate-scroll-cue" viewBox="0 0 16 16" fill="none" aria-hidden="true">

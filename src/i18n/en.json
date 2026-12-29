@@ -1,36 +1,36 @@
 {
   "meta": {
     "lang": "en",
-    "title": "Selaps — Track your time. Timelapse what you do.",
+    "title": "Selaps — Track your time, timelapse what you do",
     "description": "Selaps tracks your time while you study, work, or focus on anything you want, and turns every session into a timelapse. Simple statistics, challenges, groups, and university communities."
   },
   "nav": {
-    "lockIn": "Focus & Film",
+    "lockIn": "Focus & film",
     "ritual": "Style",
-    "stats": "Stats & Groups",
-    "studyNight": "How It Feels",
-    "getApp": "Get the App",
+    "stats": "Stats & groups",
+    "studyNight": "How it feels",
+    "getApp": "Get the app",
     "skipToContent": "Skip to content",
     "ariaPrimary": "Primary navigation",
     "ariaLanguage": "Language switcher"
   },
   "hero": {
     "eyebrow": "Coming soon to Android & iOS",
-    "headlineLine1": "Track your time.",
-    "headlineLine2": "Timelapse what you do.",
-    "subheadline": "Selaps tracks your time while you study, work, or focus on anything you want — and turns every session into a timelapse.",
-    "cta": "Get the App",
+    "headlineLine1": "Track your time",
+    "headlineLine2": "Timelapse what you do",
+    "subheadline": "Selaps tracks your time while you study, work, or focus on anything you want — and turns every session into a timelapse",
+    "cta": "Get the app",
     "scrollCue": "See the real app",
     "appStoreLabel": "App Store",
     "playStoreLabel": "Google Play",
-    "comingSoon": "Coming Soon",
+    "comingSoon": "Coming soon",
     "notify": {
       "placeholder": "you@example.com",
       "button": "Notify me at launch",
       "submitting": "Saving...",
       "helper": "One email when Selaps launches on Android & iOS. No spam, no ads.",
-      "invalidEmail": "Enter a valid email address.",
-      "successTitle": "You're on the launch list.",
+      "invalidEmail": "Enter a valid email address",
+      "successTitle": "You're on the launch list",
       "successBody": "We'll ping {email} as soon as Selaps opens on Android & iOS.",
       "changeEmail": "Use another email",
       "modalTitle": "Selaps is coming soon to Android & iOS",
@@ -40,8 +40,8 @@
   },
   "spotlights": {
     "lockIn": {
-      "eyebrow": "01 · Focus, Film & Live Friends",
-      "heading": "Put your phone down. Keep the proof.",
+      "eyebrow": "01 · Focus, film & live friends",
+      "heading": "Put your phone down, keep the proof",
       "body": "Start a Stopwatch, Countdown, or Pomodoro session for studying, work, or anything you focus on. After 15 seconds your screen dims to pure OLED black — no audio is ever recorded, and you don't even need an account to film. Your videos stay on your phone, and you only share them with friends if you choose to.",
       "highlights": [
         "Stopwatch, Countdown, or Pomodoro · Auto-dims to OLED black after 15s",
@@ -49,17 +49,17 @@
         "See friends timelapsing live · Videos stay on your phone until you share"
       ],
       "phone": {
-        "tabDemo": "App Demo",
-        "tabFeed": "Home Feed",
+        "tabDemo": "App demo",
+        "tabFeed": "Home feed",
         "playAria": "Play demo video",
         "pauseAria": "Pause demo video",
-        "captionDemo": "Real screen recording of Selaps in action",
-        "captionFeed": "Real Home Feed with live friends & timelapses"
+        "captionDemo": "Screen recording of Selaps in action",
+        "captionFeed": "Home feed with live friends and timelapses"
       }
     },
     "ritual": {
-      "eyebrow": "02 · Post-Session Styling",
-      "heading": "The post-session ritual.",
+      "eyebrow": "02 · Post-session styling",
+      "heading": "Style every session your way",
       "body": "When you finish a session, turn hours of focus into a clean 10 to 90 second timelapse. Adjust the clip length and timer size, pick from hand-picked clock fonts like Clean, Tall, Code, or Book, and switch between Dark, Light, and Plain clock styles before saving locally or sharing.",
       "highlights": [
         "Customize clip length (10–90s) and timer overlay size",
@@ -67,26 +67,26 @@
         "Add titles, categories, notes, or photos — private by default"
       ],
       "phone": {
-        "caption": "Real post-session editor — Length, Size, Fonts & Dark/Light/Plain"
+        "caption": "Post-session editor — length, size, fonts & Dark/Light/Plain"
       }
     },
     "stats": {
-      "eyebrow": "03 · Statistics, Challenges & Groups",
-      "heading": "Every hour, counted. Every pace, kept.",
+      "eyebrow": "03 · Statistics, challenges & groups",
+      "heading": "Every hour counted, every pace kept",
       "body": "Follow your hours with simple statistics by category — and set custom personal challenges (by target hours or target date) or team up on group challenges to keep your pace going. Create invite-only groups of up to 50 friends with a shared calendar, leaderboard, and categories, and join your university's community anonymously by default.",
-      "groupPhoneCaption": "Real Group screen — Leaderboard, Calendar & Members (up to 50 friends)",
+      "groupPhoneCaption": "Group screen — leaderboard, calendar & members (up to 50 friends)",
       "card": {
-        "tabStats": "STATISTICS",
-        "tabChallenges": "CHALLENGES",
+        "tabStats": "Statistics",
+        "tabChallenges": "Challenges",
         "subtitleStats": "Simple on-device statistics by category · Works with or without an account",
-        "subtitleChallenges": "Personal goals & shared group challenges to keep your pace going",
+        "subtitleChallenges": "Personal goals and shared group challenges to keep your pace going",
         "metric1Label": "This month",
         "metric1Value": "32h 54m",
         "metric2Label": "Sessions logged",
         "metric2Value": "30 sessions",
         "metric3Label": "Longest session",
         "metric3Value": "4h 42m",
-        "noAdsBadge": "No ads · No tracking",
+        "noAdsBadge": "No ads, no tracking",
         "manualBadge": "+ Manual sessions",
         "barsTitle": "Weekly hours by category",
         "barsHint": "Hover any day",
@@ -94,8 +94,8 @@
         "heatmapHint": "Hover or tap any day",
         "groupBadge": "Groups up to 50 · Shared calendar",
         "uniBadge": "University communities · Anonymous by default",
-        "personalHeading": "Personal Challenges",
-        "groupHeading": "Group & Friend Challenges",
+        "personalHeading": "Personal challenges",
+        "groupHeading": "Group & friend challenges",
         "personalChallenges": [
           {
             "title": "40h Deep Work Sprint",
@@ -114,7 +114,7 @@
         ],
         "groupChallenges": [
           {
-            "title": "Finals Squad · 100h Week",
+            "title": "Finals Squad · 100h week",
             "meta": "5 friends · Shared leaderboard",
             "progress": "93h 48m / 100h",
             "pct": 94,
@@ -128,31 +128,31 @@
             "color": "#9085E9"
           }
         ],
-        "categories": ["Studying", "Work", "Coding", "Reading", "Writing", "University Communities"]
+        "categories": ["Studying", "Work", "Coding", "Reading", "Writing", "University communities"]
       }
     }
   },
   "journal": {
     "eyebrow": "Study, work, or anything you focus on",
-    "heading": "Three moments from a real focus session.",
+    "heading": "Three moments from a real focus session",
     "moments": [
       {
         "time": "20:10",
-        "label": "Start the timer. Screen fades to OLED black.",
+        "label": "Start the timer, screen fades to OLED black",
         "meta": "Stopwatch · Pomodoro · Silent",
         "image": "/images/study-2010.jpg",
         "alt": "Desk setup at 20:10 with open notebook, warm lamp, coffee mug, and smartphone propped to film a timelapse"
       },
       {
         "time": "21:35",
-        "label": "Stay in flow — alone or alongside friends.",
+        "label": "Stay in flow — alone or alongside friends",
         "meta": "No ads · No distractions",
         "image": "/images/study-2135.jpg",
         "alt": "Person deeply focused writing notes under warm evening lamp light"
       },
       {
         "time": "22:45",
-        "label": "Save the timelapse to your phone. Share only if you want.",
+        "label": "Save the timelapse to your phone, share only if you want",
         "meta": "10–90s clip · On-device first",
         "image": "/images/study-2245.jpg",
         "alt": "Quiet desk at night after finishing a focus session with closed notebook and mug"
@@ -161,8 +161,8 @@
   },
   "finalCta": {
     "eyebrow": "Coming soon to Android & iOS",
-    "heading": "Track your time. Keep your pace.",
-    "subheading": "Leave your email and we'll ping you the moment Selaps is ready to download."
+    "heading": "Track your time, keep your pace",
+    "subheading": "Leave your email and we'll ping you the moment Selaps is ready to download"
   },
   "footer": {
     "tagline": "Track your time and make timelapses for studying, work, or anything you do. No ads, no tracking, no audio ever.",

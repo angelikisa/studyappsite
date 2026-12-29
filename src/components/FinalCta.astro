@@ -10,9 +10,9 @@ interface Props {
 const { locale, t } = Astro.props;
 ---
 
-<section class="relative bg-[#0B0C0D] py-28 sm:py-36 border-t border-white/[0.06] overflow-hidden">
+<section class="relative bg-[#0B0C0D] py-24 sm:py-32 border-t border-[#F3F2EF]/[0.06] overflow-hidden">
   <div class="mx-auto max-w-3xl px-5 sm:px-8 text-center flex flex-col items-center">
-    <div data-reveal class="inline-flex items-center gap-2.5 text-xs font-medium tracking-[0.06em] text-[#85868D] tabular-nums">
+    <div data-reveal class="inline-flex items-center gap-2 text-[13px] font-medium text-[#85868D] tabular-nums">
       <svg class="h-4 w-4 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <path
           d="M46 15H23.5C18.8 15 16.5 20.6 19.9 23.8L44.1 40.2C47.5 43.4 45.2 49 40.5 49H18"
@@ -28,7 +28,7 @@ const { locale, t } = Astro.props;
     <h2
       data-reveal
       data-reveal-delay="1"
-      class="mt-5 text-4xl sm:text-6xl lg:text-[4.5rem] font-bold leading-[1.0] tracking-[-0.04em] text-[#F3F2EF]"
+      class="mt-4 text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold leading-[1.03] tracking-[-0.035em] text-[#F3F2EF] [text-wrap:balance]"
     >
       {t.finalCta.heading}
     </h2>
@@ -36,17 +36,15 @@ const { locale, t } = Astro.props;
     <p
       data-reveal
       data-reveal-delay="2"
-      class="mt-5 text-base sm:text-lg leading-relaxed text-[#B4B4B8] max-w-lg"
+      class="mt-5 text-base sm:text-lg leading-relaxed text-[#B4B4B8] max-w-lg [text-wrap:balance]"
     >
       {t.finalCta.subheading}
     </p>
 
-    <!-- Inline Waitlist Bar + Global Accessible Modal Island -->
     <div data-reveal data-reveal-delay="3" class="mt-9 w-full">
       <LaunchNotify client:load locale={locale} copy={t.hero.notify} />
     </div>
 
-    <!-- Coming Soon Store Pills -->
     <div data-reveal data-reveal-delay="3" class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
       <button
         type="button"

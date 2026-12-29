@@ -19,11 +19,11 @@ export default function SpotlightPhoneShot({
     <div className="w-full flex flex-col items-center">
       <TiltParallaxFrame
         className="w-full max-w-[300px] sm:max-w-[320px]"
-        maxTilt={6}
+        maxTilt={5}
         parallaxOffset={parallaxOffset}
       >
-        <div className="rounded-[46px] bg-[#121315] p-2.5 border border-white/[0.14] shadow-[0_40px_100px_rgba(0,0,0,0.78)]">
-          <div className="relative rounded-[37px] overflow-hidden bg-[#141517] border border-white/[0.07] flex flex-col">
+        <div className="rounded-[44px] bg-[#121315] p-2.5 border border-[#F3F2EF]/[0.12] shadow-[0_32px_80px_rgba(0,0,0,0.68)]">
+          <div className="relative rounded-[34px] overflow-hidden bg-[#141517] border border-[#F3F2EF]/[0.06] flex flex-col">
             {/* Slim Non-Overlapping Status Bar + Dynamic Island */}
             <div className="flex items-center justify-between px-5 pt-2.5 pb-1.5 bg-[#141517] text-[10px] font-semibold text-[#F3F2EF]/85 tabular-nums select-none">
               <span>{statusTime}</span>

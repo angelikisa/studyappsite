@@ -77,10 +77,10 @@ export default function SpotlightPhoneDemo({ copy }: SpotlightPhoneDemoProps) {
         })}
       </div>
 
-      {/* 3D Tilting + Parallax Real App iPhone Frame */}
-      <TiltParallaxFrame className="w-full max-w-[310px] sm:max-w-[330px]" maxTilt={6} parallaxOffset={22}>
-        <div className="rounded-[46px] bg-[#121315] p-2.5 border border-white/[0.14] shadow-[0_40px_100px_rgba(0,0,0,0.78)]">
-          <div className="relative rounded-[37px] overflow-hidden bg-[#141517] border border-white/[0.07] flex flex-col">
+      {/* 3D Tilting + Subtle Parallax Real App iPhone Frame */}
+      <TiltParallaxFrame className="w-full max-w-[310px] sm:max-w-[330px]" maxTilt={5} parallaxOffset={10}>
+        <div className="rounded-[44px] bg-[#121315] p-2.5 border border-[#F3F2EF]/[0.12] shadow-[0_32px_80px_rgba(0,0,0,0.68)]">
+          <div className="relative rounded-[34px] overflow-hidden bg-[#141517] border border-[#F3F2EF]/[0.06] flex flex-col">
             {/* Slim Non-Overlapping Status Bar + Dynamic Island */}
             <div className="flex items-center justify-between px-5 pt-2.5 pb-1.5 bg-[#141517] text-[10px] font-semibold text-[#F3F2EF]/85 tabular-nums select-none">
               <span>21:42</span>

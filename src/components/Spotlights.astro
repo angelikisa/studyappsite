@@ -13,36 +13,36 @@ const { locale, t } = Astro.props;
 const { lockIn, ritual, stats } = t.spotlights;
 ---
 
-<!-- SPOTLIGHT 1: Focus, OLED & Live Friends (Real Demo Video / Feed Left · Editorial Copy Right) -->
+<!-- Spotlight 1: Focus, OLED & live friends -->
 <section
   id="lock-in"
-  class="relative bg-[#0B0C0D] py-28 sm:py-36 lg:py-44 border-t border-white/[0.06] scroll-mt-16"
+  class="relative bg-[#0B0C0D] py-24 sm:py-32 lg:py-40 border-t border-[#F3F2EF]/[0.06] scroll-mt-16"
 >
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-14 lg:gap-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-16">
       <div class="lg:col-span-6 flex justify-center">
         <SpotlightPhoneDemo client:visible copy={lockIn.phone} />
       </div>
 
       <div class="lg:col-span-6 flex flex-col items-start">
-        <p data-reveal class="text-xs font-semibold uppercase tracking-[0.16em] text-[#85868D] tabular-nums">
+        <p data-reveal class="text-[13px] font-medium text-[#85868D] tabular-nums">
           {lockIn.eyebrow}
         </p>
         <h2
           data-reveal
           data-reveal-delay="1"
-          class="mt-4 text-4xl sm:text-5xl lg:text-[3.75rem] font-bold leading-[1.02] tracking-[-0.035em] text-[#F3F2EF]"
+          class="mt-3 text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#F3F2EF] [text-wrap:balance]"
         >
           {lockIn.heading}
         </h2>
         <p
           data-reveal
           data-reveal-delay="2"
-          class="mt-6 text-base sm:text-lg leading-relaxed text-[#B4B4B8] max-w-lg"
+          class="mt-5 text-base sm:text-lg leading-relaxed text-[#B4B4B8] max-w-lg"
         >
           {lockIn.body}
         </p>
-        <ul data-reveal data-reveal-delay="3" class="mt-8 flex flex-col gap-3.5 text-sm sm:text-base text-[#F3F2EF]/90">
+        <ul data-reveal data-reveal-delay="3" class="mt-8 flex flex-col gap-3 text-sm sm:text-base text-[#F3F2EF]/90">
           {lockIn.highlights.map((item) => (
             <li class="flex items-start gap-3">
               <span class="mt-2 h-1.5 w-1.5 rounded-full bg-[#FF3B1F] shrink-0" aria-hidden="true"></span>
@@ -55,35 +55,35 @@ const { lockIn, ritual, stats } = t.spotlights;
   </div>
 </section>
 
-<!-- SPOTLIGHT 2: The Post-Session Ritual (Editorial Copy Left · Real Timer Styling Screenshot Right) -->
+<!-- Spotlight 2: Post-session styling -->
 <section
   id="ritual"
-  class="relative bg-[#0E0F11] py-28 sm:py-36 lg:py-44 border-t border-white/[0.06] scroll-mt-16"
+  class="relative bg-[#0E0F11] py-24 sm:py-32 lg:py-40 border-t border-[#F3F2EF]/[0.06] scroll-mt-16"
 >
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-14 lg:gap-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-16">
       <div class="lg:col-span-6 lg:order-1 order-2 flex flex-col items-start">
-        <p data-reveal class="text-xs font-semibold uppercase tracking-[0.16em] text-[#85868D] tabular-nums">
+        <p data-reveal class="text-[13px] font-medium text-[#85868D] tabular-nums">
           {ritual.eyebrow}
         </p>
         <h2
           data-reveal
           data-reveal-delay="1"
-          class="mt-4 text-4xl sm:text-5xl lg:text-[3.75rem] font-bold leading-[1.02] tracking-[-0.035em] text-[#F3F2EF]"
+          class="mt-3 text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#F3F2EF] [text-wrap:balance]"
         >
           {ritual.heading}
         </h2>
         <p
           data-reveal
           data-reveal-delay="2"
-          class="mt-6 text-base sm:text-lg leading-relaxed text-[#B4B4B8] max-w-lg"
+          class="mt-5 text-base sm:text-lg leading-relaxed text-[#B4B4B8] max-w-lg"
         >
           {ritual.body}
         </p>
-        <ul data-reveal data-reveal-delay="3" class="mt-8 flex flex-col gap-3.5 text-sm sm:text-base text-[#F3F2EF]/90">
+        <ul data-reveal data-reveal-delay="3" class="mt-8 flex flex-col gap-3 text-sm sm:text-base text-[#F3F2EF]/90">
           {ritual.highlights.map((item) => (
             <li class="flex items-start gap-3">
-              <span class="mt-2 h-1.5 w-1.5 rounded-full bg-[#F3F2EF]/70 shrink-0" aria-hidden="true"></span>
+              <span class="mt-2 h-1.5 w-1.5 rounded-full bg-[#F3F2EF]/65 shrink-0" aria-hidden="true"></span>
               <span>{item}</span>
             </li>
           ))}
@@ -97,26 +97,27 @@ const { lockIn, ritual, stats } = t.spotlights;
           alt={ritual.phone.caption}
           caption={ritual.phone.caption}
           statusTime="22:45"
+          parallaxOffset={10}
         />
       </div>
     </div>
   </div>
 </section>
 
-<!-- SPOTLIGHT 3: Statistics, Challenges & Groups (Real Group Screenshot + Interactive Opal Stats/Challenges Card) -->
+<!-- Spotlight 3: Statistics, challenges & groups -->
 <section
   id="stats"
-  class="relative bg-[#0B0C0D] py-28 sm:py-36 lg:py-44 border-t border-white/[0.06] scroll-mt-16"
+  class="relative bg-[#0B0C0D] py-24 sm:py-32 lg:py-40 border-t border-[#F3F2EF]/[0.06] scroll-mt-16"
 >
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
     <div class="max-w-2xl">
-      <p data-reveal class="text-xs font-semibold uppercase tracking-[0.16em] text-[#85868D] tabular-nums">
+      <p data-reveal class="text-[13px] font-medium text-[#85868D] tabular-nums">
         {stats.eyebrow}
       </p>
       <h2
         data-reveal
         data-reveal-delay="1"
-        class="mt-4 text-4xl sm:text-5xl lg:text-[3.75rem] font-bold leading-[1.02] tracking-[-0.035em] text-[#F3F2EF]"
+        class="mt-3 text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#F3F2EF] [text-wrap:balance]"
       >
         {stats.heading}
       </h2>
@@ -129,7 +130,7 @@ const { lockIn, ritual, stats } = t.spotlights;
       </p>
     </div>
 
-    <div class="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-10">
+    <div class="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 items-center gap-10">
       <div class="lg:col-span-4 flex justify-center">
         <SpotlightPhoneShot
           client:visible
@@ -137,7 +138,7 @@ const { lockIn, ritual, stats } = t.spotlights;
           alt={stats.groupPhoneCaption}
           caption={stats.groupPhoneCaption}
           statusTime="23:04"
-          parallaxOffset={20}
+          parallaxOffset={10}
         />
       </div>
       <div class="lg:col-span-8">
